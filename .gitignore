@@ -1,0 +1,18 @@
+# Learning exercises
+practice.py
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Local settings and API keys
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated scan reports
+reports/
