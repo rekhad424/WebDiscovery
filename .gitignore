@@ -16,3 +16,6 @@ venv/
 
 # Generated scan reports
 reports/
+
+# backup main program
+webdiscovery_backup.py
