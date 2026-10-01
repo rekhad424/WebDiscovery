@@ -1,5 +1,6 @@
 from urllib.request import urlopen
 from urllib.error import URLError, HTTPError
+from parameter import extract_params   
 
 checked_count = 0
 status_counts = {}
@@ -7,6 +8,7 @@ status_counts = {}
 def check_link(link_url):
     global checked_count
     checked_count +=1
+   #extract_params(link_url)
     #print("Checking:", link_url)
 
     try:
@@ -22,6 +24,7 @@ def check_link(link_url):
         status = error.code
         if 200 <= status <400:
           print(f"{error.code:<8} {link_url}")
+          
         status_counts[status] = status_counts.get(status,0) +1
 
     except URLError as error:
