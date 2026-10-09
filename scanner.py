@@ -1,9 +1,12 @@
 from urllib.request import urlopen
 from urllib.error import URLError, HTTPError
-from parameter import extract_params   
+from parameter import extract_params
+
+
 
 checked_count = 0
 status_counts = {}
+
 
 def check_link(link_url):
     global checked_count
@@ -19,6 +22,7 @@ def check_link(link_url):
               print(f"{status:<8} {link_url}")
             status_counts[status] = status_counts.get(status,0) +1
 
+
     except HTTPError as error:
 
         status = error.code
@@ -29,3 +33,6 @@ def check_link(link_url):
 
     except URLError as error:
         print(f"{'ERROR':<8} {link_url} — {error.reason}")
+
+    except TimeoutError:
+        print(f"{'TIMEOUT':<8} {link_url}")          
